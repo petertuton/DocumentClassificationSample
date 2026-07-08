@@ -40,6 +40,9 @@ param foundryEndpoint string
 @description('Foundry project name.')
 param foundryProjectName string
 
+@description('Foundry agent ID used by the chat API (set after agent creation).')
+param agentId string = ''
+
 @description('AI Search index name for document embeddings.')
 param searchIndexName string
 
@@ -134,6 +137,10 @@ resource webApp 'Microsoft.Web/sites@2024-11-01' = {
           name: 'FOUNDRY_PROJECT_NAME'
           value: foundryProjectName
         }
+        {
+          name: 'AGENT_ID'
+          value: agentId
+        }
       ]
     }
   }
@@ -222,6 +229,10 @@ resource functionApp 'Microsoft.Web/sites@2024-11-01' = {
         {
           name: 'FOUNDRY_PROJECT_NAME'
           value: foundryProjectName
+        }
+        {
+          name: 'AGENT_ID'
+          value: agentId
         }
       ]
     }

@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.44.1.10279",
-      "templateHash": "13079992866054078268"
+      "templateHash": "13328113570420097192"
     }
   },
   "parameters": {
@@ -510,7 +510,7 @@
             "_generator": {
               "name": "bicep",
               "version": "0.44.1.10279",
-              "templateHash": "10310158888154761870"
+              "templateHash": "16409588131139427906"
             }
           },
           "parameters": {
@@ -743,6 +743,10 @@
             "foundryProjectName": {
               "type": "string",
               "value": "[parameters('foundryProjectName')]"
+            },
+            "promptAgentApplicationName": {
+              "type": "string",
+              "value": "prompt-agent-app"
             }
           }
         }
@@ -809,6 +813,9 @@
           "foundryProjectName": {
             "value": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-{0}', parameters('environmentName'))), '2025-04-01').outputs.foundryProjectName.value]"
           },
+          "agentId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-{0}', parameters('environmentName'))), '2025-04-01').outputs.promptAgentApplicationName.value]"
+          },
           "tags": {
             "value": "[parameters('tags')]"
           }
@@ -820,7 +827,7 @@
             "_generator": {
               "name": "bicep",
               "version": "0.44.1.10279",
-              "templateHash": "17350024672577321323"
+              "templateHash": "9765072818541069529"
             }
           },
           "parameters": {
@@ -906,6 +913,13 @@
               "type": "string",
               "metadata": {
                 "description": "Foundry project name."
+              }
+            },
+            "agentId": {
+              "type": "string",
+              "defaultValue": "",
+              "metadata": {
+                "description": "Foundry agent ID used by the chat API (set after agent creation)."
               }
             },
             "searchIndexName": {
@@ -1019,6 +1033,10 @@
                     {
                       "name": "FOUNDRY_PROJECT_NAME",
                       "value": "[parameters('foundryProjectName')]"
+                    },
+                    {
+                      "name": "AGENT_ID",
+                      "value": "[parameters('agentId')]"
                     }
                   ]
                 }
@@ -1113,6 +1131,10 @@
                     {
                       "name": "FOUNDRY_PROJECT_NAME",
                       "value": "[parameters('foundryProjectName')]"
+                    },
+                    {
+                      "name": "AGENT_ID",
+                      "value": "[parameters('agentId')]"
                     }
                   ]
                 }
@@ -1166,6 +1188,10 @@
     "foundryAccountName": {
       "type": "string",
       "value": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-{0}', parameters('environmentName'))), '2025-04-01').outputs.foundryAccountName.value]"
+    },
+    "promptAgentApplicationName": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-{0}', parameters('environmentName'))), '2025-04-01').outputs.promptAgentApplicationName.value]"
     }
   }
 }

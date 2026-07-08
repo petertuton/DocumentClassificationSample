@@ -92,6 +92,7 @@ module compute './modules/compute.bicep' = {
     searchIndexName: 'document-chunks'
     foundryEndpoint: ai.outputs.foundryEndpoint
     foundryProjectName: ai.outputs.foundryProjectName
+    agentId: ai.outputs.promptAgentApplicationName
     tags: tags
   }
 }
@@ -102,3 +103,4 @@ output storageAccountName string = data.outputs.storageAccountName
 output serviceBusNamespaceName string = messaging.outputs.serviceBusNamespaceName
 output aiSearchServiceName string = ai.outputs.searchServiceName
 output foundryAccountName string = ai.outputs.foundryAccountName
+output promptAgentApplicationName string = ai.outputs.promptAgentApplicationName

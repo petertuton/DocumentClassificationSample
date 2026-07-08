@@ -152,3 +152,4 @@ output documentIntelligenceEndpoint string = documentIntelligence.properties.end
 output foundryAccountName string = foundryAccount.name
 output foundryEndpoint string = foundryAccount.properties.endpoint
 output foundryProjectName string = foundryProject.name
+output promptAgentApplicationName string = promptAgentApplication.name
