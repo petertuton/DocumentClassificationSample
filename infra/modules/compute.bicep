@@ -87,7 +87,7 @@ resource webApp 'Microsoft.Web/sites@2024-11-01' = {
     serverFarmId: webPlan.id
     httpsOnly: true
     siteConfig: {
-      linuxFxVersion: 'DOTNETCORE|8.0'
+      linuxFxVersion: 'DOTNETCORE|10.0'
       appSettings: [
         {
           name: 'APPLICATIONINSIGHTS_CONNECTION_STRING'

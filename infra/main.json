@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.44.1.10279",
-      "templateHash": "13328113570420097192"
+      "templateHash": "15501968513962314427"
     }
   },
   "parameters": {
@@ -827,7 +827,7 @@
             "_generator": {
               "name": "bicep",
               "version": "0.44.1.10279",
-              "templateHash": "9765072818541069529"
+              "templateHash": "5688379797784479629"
             }
           },
           "parameters": {
@@ -984,7 +984,7 @@
                 "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', parameters('webPlanName'))]",
                 "httpsOnly": true,
                 "siteConfig": {
-                  "linuxFxVersion": "DOTNETCORE|8.0",
+                  "linuxFxVersion": "DOTNETCORE|10.0",
                   "appSettings": [
                     {
                       "name": "APPLICATIONINSIGHTS_CONNECTION_STRING",
