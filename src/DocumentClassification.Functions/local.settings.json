@@ -1,0 +1,19 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "SERVICEBUS_CONNECTION__fullyQualifiedNamespace": "<your-namespace>.servicebus.windows.net",
+    "SERVICEBUS_QUEUE": "document-processing",
+    "BLOB_SERVICE_ENDPOINT": "https://<your-storage-account>.blob.core.windows.net",
+    "COSMOS_ENDPOINT": "https://<your-cosmos-account>.documents.azure.com:443/",
+    "COSMOS_DATABASE_NAME": "metadata",
+    "COSMOS_CONTAINER_NAME": "documents",
+    "DOCUMENT_INTELLIGENCE_ENDPOINT": "https://<your-docintel>.cognitiveservices.azure.com/",
+    "AI_SEARCH_ENDPOINT": "https://<your-search>.search.windows.net",
+    "AI_SEARCH_INDEX_NAME": "document-chunks",
+    "FOUNDRY_ENDPOINT": "https://<your-foundry>.services.ai.azure.com/",
+    "FOUNDRY_PROJECT_NAME": "<your-project-name>",
+    "EMBEDDING_DEPLOYMENT_NAME": "text-embedding-3-large"
+  }
+}
