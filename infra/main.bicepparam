@@ -1,10 +1,10 @@
 using './main.bicep'
 
-param location = 'eastus2'
+param location = 'eastus'
 param workloadName = 'docclass'
-param environmentName = 'dev'
+param environmentName = 'dev2'
 param tags = {
   workload: 'document-classification'
   architecture: 'durable-functions-reference'
-  environment: 'dev'
+  environment: 'dev2'
 }
