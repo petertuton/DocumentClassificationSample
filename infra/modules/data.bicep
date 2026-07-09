@@ -101,6 +101,7 @@ output storageAccountName string = storageAccount.name
 output storageAccountId string = storageAccount.id
 output storageBlobEndpoint string = storageAccount.properties.primaryEndpoints.blob
 output cosmosAccountName string = cosmosAccount.name
+output cosmosAccountId string = cosmosAccount.id
 output cosmosEndpoint string = cosmosAccount.properties.documentEndpoint
 output cosmosDatabaseName string = metadataDatabase.name
 output cosmosContainerName string = metadataContainer.name

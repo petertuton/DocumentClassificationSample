@@ -20,7 +20,7 @@ param foundryAccountName string
 param foundryProjectName string
 
 @description('Chat model deployment name.')
-param chatModelDeploymentName string = 'gpt-4-1'
+param chatModelDeploymentName string = 'gpt-5-mini'
 
 @description('Embedding model deployment name.')
 param embeddingModelDeploymentName string = 'text-embedding-3-large'
@@ -65,6 +65,9 @@ resource foundryAccount 'Microsoft.CognitiveServices/accounts@2025-06-01' = {
   name: foundryAccountName
   location: location
   kind: 'AIServices'
+  identity: {
+    type: 'SystemAssigned'
+  }
   sku: {
     name: 'S0'
   }
@@ -99,8 +102,8 @@ resource chatModelDeployment 'Microsoft.CognitiveServices/accounts/deployments@2
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1'
-      version: '2025-04-14'
+      name: 'gpt-5-mini'
+      version: '2025-08-07'
     }
     raiPolicyName: 'Microsoft.DefaultV2'
   }
@@ -147,9 +150,12 @@ resource promptAgentApplication 'Microsoft.CognitiveServices/accounts/projects/a
 }
 
 output searchServiceName string = searchService.name
+output searchServiceId string = searchService.id
 output searchEndpoint string = 'https://${searchService.name}.search.windows.net'
+output documentIntelligenceId string = documentIntelligence.id
 output documentIntelligenceEndpoint string = documentIntelligence.properties.endpoint
 output foundryAccountName string = foundryAccount.name
+output foundryAccountId string = foundryAccount.id
 output foundryEndpoint string = foundryAccount.properties.endpoint
 output foundryProjectName string = foundryProject.name
 output promptAgentApplicationName string = promptAgentApplication.name

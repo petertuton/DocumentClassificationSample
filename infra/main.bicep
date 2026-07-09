@@ -65,7 +65,7 @@ module ai './modules/ai.bicep' = {
     documentIntelligenceName: documentIntelligenceName
     foundryAccountName: foundryAccountName
     foundryProjectName: '${workloadName}-${environmentName}-project'
-    chatModelDeploymentName: 'gpt-4-1'
+    chatModelDeploymentName: 'gpt-5-mini'
     embeddingModelDeploymentName: 'text-embedding-3-large'
     searchServiceResourceId: '/subscriptions/${subscription().subscriptionId}/resourceGroups/${resourceGroup().name}/providers/Microsoft.Search/searchServices/${searchServiceName}'
     tags: tags
@@ -81,9 +81,15 @@ module compute './modules/compute.bicep' = {
     functionPlanName: functionPlanName
     functionAppName: functionAppName
     storageAccountName: data.outputs.storageAccountName
+    storageAccountId: data.outputs.storageAccountId
+    cosmosAccountId: data.outputs.cosmosAccountId
     appInsightsConnectionString: monitoring.outputs.appInsightsConnectionString
     serviceBusNamespaceName: messaging.outputs.serviceBusNamespaceName
+    serviceBusNamespaceId: messaging.outputs.serviceBusNamespaceId
     serviceBusQueueName: messaging.outputs.serviceBusQueueName
+    searchServiceId: ai.outputs.searchServiceId
+    documentIntelligenceId: ai.outputs.documentIntelligenceId
+    foundryAccountId: ai.outputs.foundryAccountId
     cosmosEndpoint: data.outputs.cosmosEndpoint
     cosmosDatabaseName: data.outputs.cosmosDatabaseName
     cosmosContainerName: data.outputs.cosmosContainerName
