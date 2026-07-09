@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.44.1.10279",
-      "templateHash": "15501968513962314427"
+      "templateHash": "16851076778037835643"
     }
   },
   "parameters": {
@@ -185,7 +185,7 @@
             "_generator": {
               "name": "bicep",
               "version": "0.44.1.10279",
-              "templateHash": "4274995870903191164"
+              "templateHash": "15931809160221837570"
             }
           },
           "parameters": {
@@ -328,6 +328,10 @@
             "cosmosAccountName": {
               "type": "string",
               "value": "[parameters('cosmosAccountName')]"
+            },
+            "cosmosAccountId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('cosmosAccountName'))]"
             },
             "cosmosEndpoint": {
               "type": "string",
@@ -491,7 +495,7 @@
             "value": "[format('{0}-{1}-project', parameters('workloadName'), parameters('environmentName'))]"
           },
           "chatModelDeploymentName": {
-            "value": "gpt-4-1"
+            "value": "gpt-5-mini"
           },
           "embeddingModelDeploymentName": {
             "value": "text-embedding-3-large"
@@ -510,7 +514,7 @@
             "_generator": {
               "name": "bicep",
               "version": "0.44.1.10279",
-              "templateHash": "16409588131139427906"
+              "templateHash": "9823087490802519275"
             }
           },
           "parameters": {
@@ -558,7 +562,7 @@
             },
             "chatModelDeploymentName": {
               "type": "string",
-              "defaultValue": "gpt-4-1",
+              "defaultValue": "gpt-5-mini",
               "metadata": {
                 "description": "Chat model deployment name."
               }
@@ -623,6 +627,9 @@
               "name": "[parameters('foundryAccountName')]",
               "location": "[parameters('location')]",
               "kind": "AIServices",
+              "identity": {
+                "type": "SystemAssigned"
+              },
               "sku": {
                 "name": "S0"
               },
@@ -660,8 +667,8 @@
               "properties": {
                 "model": {
                   "format": "OpenAI",
-                  "name": "gpt-4.1",
-                  "version": "2025-04-14"
+                  "name": "gpt-5-mini",
+                  "version": "2025-08-07"
                 },
                 "raiPolicyName": "Microsoft.DefaultV2"
               },
@@ -724,9 +731,17 @@
               "type": "string",
               "value": "[parameters('searchServiceName')]"
             },
+            "searchServiceId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.Search/searchServices', parameters('searchServiceName'))]"
+            },
             "searchEndpoint": {
               "type": "string",
               "value": "[format('https://{0}.search.windows.net', parameters('searchServiceName'))]"
+            },
+            "documentIntelligenceId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.CognitiveServices/accounts', parameters('documentIntelligenceName'))]"
             },
             "documentIntelligenceEndpoint": {
               "type": "string",
@@ -735,6 +750,10 @@
             "foundryAccountName": {
               "type": "string",
               "value": "[parameters('foundryAccountName')]"
+            },
+            "foundryAccountId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.CognitiveServices/accounts', parameters('foundryAccountName'))]"
             },
             "foundryEndpoint": {
               "type": "string",
@@ -780,14 +799,32 @@
           "storageAccountName": {
             "value": "[reference(resourceId('Microsoft.Resources/deployments', format('data-{0}', parameters('environmentName'))), '2025-04-01').outputs.storageAccountName.value]"
           },
+          "storageAccountId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('data-{0}', parameters('environmentName'))), '2025-04-01').outputs.storageAccountId.value]"
+          },
+          "cosmosAccountId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('data-{0}', parameters('environmentName'))), '2025-04-01').outputs.cosmosAccountId.value]"
+          },
           "appInsightsConnectionString": {
             "value": "[reference(resourceId('Microsoft.Resources/deployments', format('monitoring-{0}', parameters('environmentName'))), '2025-04-01').outputs.appInsightsConnectionString.value]"
           },
           "serviceBusNamespaceName": {
             "value": "[reference(resourceId('Microsoft.Resources/deployments', format('messaging-{0}', parameters('environmentName'))), '2025-04-01').outputs.serviceBusNamespaceName.value]"
           },
+          "serviceBusNamespaceId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('messaging-{0}', parameters('environmentName'))), '2025-04-01').outputs.serviceBusNamespaceId.value]"
+          },
           "serviceBusQueueName": {
             "value": "[reference(resourceId('Microsoft.Resources/deployments', format('messaging-{0}', parameters('environmentName'))), '2025-04-01').outputs.serviceBusQueueName.value]"
+          },
+          "searchServiceId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-{0}', parameters('environmentName'))), '2025-04-01').outputs.searchServiceId.value]"
+          },
+          "documentIntelligenceId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-{0}', parameters('environmentName'))), '2025-04-01').outputs.documentIntelligenceId.value]"
+          },
+          "foundryAccountId": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('ai-{0}', parameters('environmentName'))), '2025-04-01').outputs.foundryAccountId.value]"
           },
           "cosmosEndpoint": {
             "value": "[reference(resourceId('Microsoft.Resources/deployments', format('data-{0}', parameters('environmentName'))), '2025-04-01').outputs.cosmosEndpoint.value]"
@@ -827,7 +864,7 @@
             "_generator": {
               "name": "bicep",
               "version": "0.44.1.10279",
-              "templateHash": "5688379797784479629"
+              "templateHash": "3183545337459715688"
             }
           },
           "parameters": {
@@ -867,6 +904,12 @@
                 "description": "Storage Account name used by Azure Functions."
               }
             },
+            "storageAccountId": {
+              "type": "string",
+              "metadata": {
+                "description": "Storage Account resource ID."
+              }
+            },
             "appInsightsConnectionString": {
               "type": "string",
               "metadata": {
@@ -877,6 +920,12 @@
               "type": "string",
               "metadata": {
                 "description": "Service Bus namespace name."
+              }
+            },
+            "serviceBusNamespaceId": {
+              "type": "string",
+              "metadata": {
+                "description": "Service Bus namespace resource ID."
               }
             },
             "serviceBusQueueName": {
@@ -891,6 +940,12 @@
                 "description": "Cosmos DB endpoint URL."
               }
             },
+            "cosmosAccountId": {
+              "type": "string",
+              "metadata": {
+                "description": "Cosmos DB account resource ID."
+              }
+            },
             "documentIntelligenceEndpoint": {
               "type": "string",
               "metadata": {
@@ -903,10 +958,28 @@
                 "description": "AI Search endpoint URL."
               }
             },
+            "searchServiceId": {
+              "type": "string",
+              "metadata": {
+                "description": "AI Search service resource ID."
+              }
+            },
             "foundryEndpoint": {
               "type": "string",
               "metadata": {
                 "description": "Foundry account endpoint URL."
+              }
+            },
+            "foundryAccountId": {
+              "type": "string",
+              "metadata": {
+                "description": "Foundry account resource ID."
+              }
+            },
+            "documentIntelligenceId": {
+              "type": "string",
+              "metadata": {
+                "description": "Document Intelligence account resource ID."
               }
             },
             "foundryProjectName": {
@@ -950,7 +1023,22 @@
           },
           "variables": {
             "blobServiceEndpoint": "[format('https://{0}.blob.{1}', parameters('storageAccountName'), environment().suffixes.storage)]",
-            "serviceBusFqdn": "[format('{0}.servicebus.windows.net', parameters('serviceBusNamespaceName'))]"
+            "serviceBusFqdn": "[format('{0}.servicebus.windows.net', parameters('serviceBusNamespaceName'))]",
+            "storageBlobDataContributorRoleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')]",
+            "serviceBusDataSenderRoleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '69a216fc-b8fb-44d8-bc22-1f3c2cd27a39')]",
+            "serviceBusDataReceiverRoleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '4f6d3b9b-027b-4f4c-9142-0e5a2a2247e0')]",
+            "searchServiceContributorRoleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7ca78c08-252a-4471-8644-bb5ff32d4ba0')]",
+            "searchIndexDataContributorRoleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8ebe5a00-799e-43f5-93ac-243d3dce84a7')]",
+            "searchIndexDataReaderRoleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '1407120a-92aa-4202-b7e9-c0e197c71c8f')]",
+            "cognitiveServicesUserRoleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'a97b65f3-24c7-4388-baec-2e87135dc908')]",
+            "cognitiveServicesOpenAiUserRoleId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')]",
+            "cosmosSqlDataContributorRoleDefinitionId": "[format('{0}/sqlRoleDefinitions/00000000-0000-0000-0000-000000000002', parameters('cosmosAccountId'))]",
+            "storageAccountResourceName": "[last(split(parameters('storageAccountId'), '/'))]",
+            "serviceBusNamespaceResourceName": "[last(split(parameters('serviceBusNamespaceId'), '/'))]",
+            "cosmosAccountResourceName": "[last(split(parameters('cosmosAccountId'), '/'))]",
+            "searchServiceResourceName": "[last(split(parameters('searchServiceId'), '/'))]",
+            "foundryAccountResourceName": "[last(split(parameters('foundryAccountId'), '/'))]",
+            "documentIntelligenceResourceName": "[last(split(parameters('documentIntelligenceId'), '/'))]"
           },
           "resources": [
             {
@@ -1141,6 +1229,172 @@
               },
               "dependsOn": [
                 "[resourceId('Microsoft.Web/serverfarms', parameters('functionPlanName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountResourceName'))]",
+              "name": "[guid(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountResourceName')), parameters('webAppName'), variables('storageBlobDataContributorRoleId'))]",
+              "properties": {
+                "roleDefinitionId": "[variables('storageBlobDataContributorRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.Web/sites', parameters('webAppName')), '2024-11-01', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Web/sites', parameters('webAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountResourceName'))]",
+              "name": "[guid(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountResourceName')), parameters('functionAppName'), variables('storageBlobDataContributorRoleId'))]",
+              "properties": {
+                "roleDefinitionId": "[variables('storageBlobDataContributorRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.Web/sites', parameters('functionAppName')), '2024-11-01', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Web/sites', parameters('functionAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.ServiceBus/namespaces', variables('serviceBusNamespaceResourceName'))]",
+              "name": "[guid(resourceId('Microsoft.ServiceBus/namespaces', variables('serviceBusNamespaceResourceName')), parameters('webAppName'), variables('serviceBusDataSenderRoleId'))]",
+              "properties": {
+                "roleDefinitionId": "[variables('serviceBusDataSenderRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.Web/sites', parameters('webAppName')), '2024-11-01', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Web/sites', parameters('webAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.ServiceBus/namespaces', variables('serviceBusNamespaceResourceName'))]",
+              "name": "[guid(resourceId('Microsoft.ServiceBus/namespaces', variables('serviceBusNamespaceResourceName')), parameters('functionAppName'), variables('serviceBusDataReceiverRoleId'))]",
+              "properties": {
+                "roleDefinitionId": "[variables('serviceBusDataReceiverRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.Web/sites', parameters('functionAppName')), '2024-11-01', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Web/sites', parameters('functionAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.Search/searchServices', variables('searchServiceResourceName'))]",
+              "name": "[guid(resourceId('Microsoft.Search/searchServices', variables('searchServiceResourceName')), parameters('webAppName'), variables('searchIndexDataReaderRoleId'))]",
+              "properties": {
+                "roleDefinitionId": "[variables('searchIndexDataReaderRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.Web/sites', parameters('webAppName')), '2024-11-01', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Web/sites', parameters('webAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.Search/searchServices', variables('searchServiceResourceName'))]",
+              "name": "[guid(resourceId('Microsoft.Search/searchServices', variables('searchServiceResourceName')), parameters('functionAppName'), variables('searchServiceContributorRoleId'))]",
+              "properties": {
+                "roleDefinitionId": "[variables('searchServiceContributorRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.Web/sites', parameters('functionAppName')), '2024-11-01', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Web/sites', parameters('functionAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.Search/searchServices', variables('searchServiceResourceName'))]",
+              "name": "[guid(resourceId('Microsoft.Search/searchServices', variables('searchServiceResourceName')), parameters('functionAppName'), variables('searchIndexDataContributorRoleId'))]",
+              "properties": {
+                "roleDefinitionId": "[variables('searchIndexDataContributorRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.Web/sites', parameters('functionAppName')), '2024-11-01', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Web/sites', parameters('functionAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.CognitiveServices/accounts', variables('foundryAccountResourceName'))]",
+              "name": "[guid(resourceId('Microsoft.CognitiveServices/accounts', variables('foundryAccountResourceName')), parameters('webAppName'), variables('cognitiveServicesOpenAiUserRoleId'))]",
+              "properties": {
+                "roleDefinitionId": "[variables('cognitiveServicesOpenAiUserRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.Web/sites', parameters('webAppName')), '2024-11-01', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Web/sites', parameters('webAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.CognitiveServices/accounts', variables('foundryAccountResourceName'))]",
+              "name": "[guid(resourceId('Microsoft.CognitiveServices/accounts', variables('foundryAccountResourceName')), parameters('functionAppName'), variables('cognitiveServicesOpenAiUserRoleId'))]",
+              "properties": {
+                "roleDefinitionId": "[variables('cognitiveServicesOpenAiUserRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.Web/sites', parameters('functionAppName')), '2024-11-01', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Web/sites', parameters('functionAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.Authorization/roleAssignments",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.CognitiveServices/accounts', variables('documentIntelligenceResourceName'))]",
+              "name": "[guid(resourceId('Microsoft.CognitiveServices/accounts', variables('documentIntelligenceResourceName')), parameters('functionAppName'), variables('cognitiveServicesUserRoleId'))]",
+              "properties": {
+                "roleDefinitionId": "[variables('cognitiveServicesUserRoleId')]",
+                "principalId": "[reference(resourceId('Microsoft.Web/sites', parameters('functionAppName')), '2024-11-01', 'full').identity.principalId]",
+                "principalType": "ServicePrincipal"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Web/sites', parameters('functionAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments",
+              "apiVersion": "2025-04-15",
+              "name": "[format('{0}/{1}', variables('cosmosAccountResourceName'), guid(resourceId('Microsoft.DocumentDB/databaseAccounts', variables('cosmosAccountResourceName')), parameters('webAppName'), 'cosmos-sql-data-contributor'))]",
+              "properties": {
+                "principalId": "[reference(resourceId('Microsoft.Web/sites', parameters('webAppName')), '2024-11-01', 'full').identity.principalId]",
+                "roleDefinitionId": "[variables('cosmosSqlDataContributorRoleDefinitionId')]",
+                "scope": "[resourceId('Microsoft.DocumentDB/databaseAccounts', variables('cosmosAccountResourceName'))]"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Web/sites', parameters('webAppName'))]"
+              ]
+            },
+            {
+              "type": "Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments",
+              "apiVersion": "2025-04-15",
+              "name": "[format('{0}/{1}', variables('cosmosAccountResourceName'), guid(resourceId('Microsoft.DocumentDB/databaseAccounts', variables('cosmosAccountResourceName')), parameters('functionAppName'), 'cosmos-sql-data-contributor'))]",
+              "properties": {
+                "principalId": "[reference(resourceId('Microsoft.Web/sites', parameters('functionAppName')), '2024-11-01', 'full').identity.principalId]",
+                "roleDefinitionId": "[variables('cosmosSqlDataContributorRoleDefinitionId')]",
+                "scope": "[resourceId('Microsoft.DocumentDB/databaseAccounts', variables('cosmosAccountResourceName'))]"
+              },
+              "dependsOn": [
+                "[resourceId('Microsoft.Web/sites', parameters('functionAppName'))]"
               ]
             }
           ],

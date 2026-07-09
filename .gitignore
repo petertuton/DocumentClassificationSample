@@ -1,2 +1,5 @@
 src/**/bin/
 src/**/obj/
+out/
+.azure/
+*.bicepparam
